@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Week 13 Warm Up: Sinusoids, Phasors, and Complex Numbers}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{Analog Waves}
+
+Consider the two voltages
+\[
+v_1(t)=3\cos(2\pi ft +30^\circ),\qquad
+v_2(t)=2\cos(2\pi ft -45^\circ).
+\]
+
+\begin{enumerate}
+\item Identify the \textbf{amplitude} and \textbf{phase} of each wave. \\ \vspace{1cm}
+\item Since the two waves have the same frequency, we can represent them with \textbf{phasors}
+\[
+V_1=3\angle 30^\circ,\qquad V_2=2\angle(-45^\circ).
+\]
+What do the numbers \(3\) and \(30^\circ\) mean for \(V_1\)? \\ \vspace{1cm}
+\end{enumerate}
+
+\section{Complex Numbers in Two Forms}
+
+A complex number can be written in \textbf{Cartesian form}
+\[
+z=x+jy
+\]
+or in \textbf{polar form}
+\[
+z=r e^{j\phi} = r(\cos\phi + j\sin\phi).
+\]
+\noindent
+For the analog voltages $v_1$ and $v_2$ above:
+
+\begin{enumerate}
+\item Compute $x$ and $y$. \\ \vspace{1cm}
+\item Compute $r$ and $\phi$. \\ \vspace{1cm}
+\item For a general complex number \(z=x+jy\), write formulas for its
+amplitude \(r\) and phase \(\phi\):
+\[
+r=\underline{\hspace{1.0in}},\qquad
+\phi=\underline{\hspace{1.0in}}.
+\]
+\end{enumerate}
+
+\section{Adding and Subtracting}
+
+Complex numbers are easiest to \textbf{add} and \textbf{subtract} in rectangular form.
+
+\[
+V_+ = V_1 + V_2,\qquad
+V_- = V_1 - V_2.
+\]
+
+\begin{enumerate}
+\item Find \(V_+\) in rectangular form. \\ \vspace{1cm}
+\item Find \(V_-\) in rectangular form. \\ \vspace{1cm}
+\item Convert \(V_+\) or \(V_-\) back to polar form.  What do \(r\) and \(\phi\) mean for the resulting sinusoid? \\ \vspace{1cm}
+\item Write the corresponding time-domain wave for the sum:
+\[
+v_+(t)=\underline{\hspace{2.1in}}.
+\]
+\end{enumerate}
+\noindent
+\textbf{Idea:} Adding same-frequency sinusoids is equivalent to adding their phasors.
+
+\section{Multiplication and Phase}
+
+For complex numbers in polar form, show that the following is true, based on the properties of exponentials:
+\[
+(r_1\angle\phi_1)(r_2\angle\phi_2)
+=
+(r_1r_2)\angle(\phi_1+\phi_2).
+\]
+Compute the product
+\[
+V_1V_2=(3\angle30^\circ)(2\angle-45^\circ)
+\]
+in polar form. What happens to the amplitudes? What happens to the phases?  \textbf{Note:} examine what happens to frequency when multiplying waves. \\ \vspace{2cm}
+
+\end{document}

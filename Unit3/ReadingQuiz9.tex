@@ -1,0 +1,123 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Week 12 Warm Up: Building a Square Wave from Sine Waves}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{One Sine Wave}
+
+A sine wave contains one frequency. Let
+
+\[
+V_1(t)=\sin(2\pi f_0t),
+\]
+\noindent
+where \(f_0\) is called the \textit{fundamental frequency}. For this warm up, use
+\[
+f_0=50~\mathrm{Hz}.
+\]
+
+\begin{enumerate}
+\item What is the period \(T_0\) of this sine wave?
+\item How many cycles of the sine wave occur in \(0.10~\mathrm{s}\)?
+\end{enumerate} \vspace{0.75cm}
+
+\section{Adding Harmonics}
+
+A square wave can be approximated by adding sine waves whose frequencies are odd multiples of the fundamental frequency:
+
+\[
+S_1(t)=\sin(2\pi f_0t),
+\]
+
+\[
+S_3(t)=\sin(2\pi f_0t)
++\frac{1}{3}\sin(2\pi 3f_0t),
+\]
+
+\[
+S_5(t)=\sin(2\pi f_0t)
++\frac{1}{3}\sin(2\pi 3f_0t)
++\frac{1}{5}\sin(2\pi 5f_0t),
+\]
+
+\[
+\begin{aligned}
+S_7(t)=&\sin(2\pi f_0t)
++\frac{1}{3}\sin(2\pi 3f_0t)\\
+&+\frac{1}{5}\sin(2\pi 5f_0t)
++\frac{1}{7}\sin(2\pi 7f_0t).
+\end{aligned}
+\]
+
+\begin{enumerate}
+\item Complete the table.
+
+\[
+\begin{array}{c|c|c}
+\text{Harmonic} & \text{Frequency} & \text{Relative amplitude}\\ \hline
+1 & & 1\\
+3 & & 1/3\\
+5 & & 1/5\\
+7 & & 1/7\\
+9 & & 1/9
+\end{array}
+\]
+\end{enumerate}
+
+\section{The Square Wave}
+
+If more and more odd harmonics are included, the sum approaches a square wave. A square wave centered around zero with amplitude \(A\) is represented by
+
+\[
+V(t)=\frac{4A}{\pi}
+\left[
+\sin(2\pi f_0t)
++\frac{1}{3}\sin(2\pi 3f_0t)
++\frac{1}{5}\sin(2\pi 5f_0t)
++\cdots
+\right].
+\]
+
+\begin{enumerate}
+\item Which part of the square wave requires the higher-frequency harmonics most strongly: the flat regions or the rapid transitions between HIGH and LOW? Explain.
+\item A perfect square wave would require infinitely many harmonics. What does this suggest about the bandwidth required to reproduce a perfect square wave? \\ \vspace{1cm}
+\end{enumerate}
+
+\section{Preparing the Signal for the DAC}
+
+In the lab, the waveform must remain in a positive voltage range. We can add a DC offset, using $V_{\mathrm{DC}}=1.0~\mathrm{V}$ and $A=0.5~\mathrm{V}$.
+
+\[
+V_{\mathrm{DAC}}(t)
+=
+V_{\mathrm{DC}}
++
+\frac{4A}{\pi}
+\left[
+\sin(2\pi f_0t)
++\frac{1}{3}\sin(2\pi 3f_0t)
++\cdots
+\right].
+\]
+
+\begin{enumerate}
+\item Ignoring the small overshoot near the transitions, what approximate LOW and HIGH voltage levels should the square wave approach?
+\item Why is adding the \(1.0~\mathrm{V}\) DC offset useful when sending the signal through the DAC and ADC? \\ \vspace{0.75cm}
+\end{enumerate}
+
+\section{Prediction for the Lab}
+
+In the lab, you will construct this Fourier series in Python, send it through the DAC, measure it with the ADC, and plot it.  What happens to the measured waveform as you increase the number of Fourier-series terms while keeping the sampling frequency sufficiently high? What happens if you reduce the sampling frequency while keeping several high-frequency harmonics in the Fourier series?
+
+\end{document}
